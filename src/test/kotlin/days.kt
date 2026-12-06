@@ -2,21 +2,111 @@ import common.Day
 import common.DayInput
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
+import kotlin.time.measureTimedValue
 
+class Day3{
+    var input : DayInput = DayInput(3)
 
-class Days{
+    fun part1_1(){}
+}
 
-    var input01: DayInput = DayInput(99)
+class Day2{
+
+    var input: DayInput = DayInput(2)
 
     @Test
-    fun `day1 part1`() {
-        val day: Day<Int, String> = Day01()
-        assertEquals(689672100, day.part1(input01.getLines()))
+    fun part1_1() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(36, day.part1(listOf("rrrrrr")))
+    }
+    @Test
+    fun part1_2() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(16, day.part1(listOf("obbvb")))
+    }
+    @Test
+    fun part1_3() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(11, day.part1(listOf("roygbv")))
+    }
+    @Test
+    fun part1_4() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(30, day.part1(listOf("vbgyor")))
+    }
+    @Test
+    fun part1_5() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(35, day.part1(listOf("vvvvvv")))
     }
 
     @Test
-    fun `day1 part2`() {
-        val day: Day<Int, String> = Day01()
-        assertEquals(157068288, day.part2(input01.getLines()))
+    fun part2_1() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(32, day.part2(listOf("rybryb")))
+    }
+
+    @Test
+    fun part2_2() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(33, day.part2(listOf("vrvbvg")))
+    }
+
+    @Test
+    fun part2_3() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(55, day.part2(listOf("groovyyoyo")))
+    }
+
+    @Test
+    fun part2_4() {
+        val day: Day<Int, String> = Day02()
+        assertEquals(103, day.part2(listOf("roygbvroygbvroygbv")))
+    }
+
+    @Test
+    fun part2() {
+        val day: Day<Int, String> = Day02()
+        var result = 0
+        for (i in 1..5) {
+            val (tmp, duration) = measureTimedValue {
+                day.part2(input.getLines())
+            }
+            result = tmp
+            println("Part 2: $duration")
+        }
+        assertEquals(6409, result)
+    }
+
+    @Test
+    fun part1() {
+        val day: Day<Int, String> = Day02()
+        var result = 0
+        for (i in 1..5){
+            val (tmp, duration) = measureTimedValue {
+                day.part1(input.getLines())
+            }
+            result = tmp
+            println("Part 1: $duration")
+        }
+        assertEquals(3790, result)
     }
 }
+
+class Day1{
+
+    var input: DayInput = DayInput(99)
+
+    @Test
+    fun part1() {
+        val day: Day<Int, String> = Day01()
+        assertEquals(689672100, day.part1(input.getLines()))
+    }
+
+    @Test
+    fun part2() {
+        val day: Day<Int, String> = Day01()
+        assertEquals(157068288, day.part2(input.getLines()))
+    }
+}
+
