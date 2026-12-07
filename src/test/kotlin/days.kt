@@ -1,13 +1,212 @@
 import common.Day
 import common.DayInput
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.time.measureTimedValue
 
 class Day3{
-    var input : DayInput = DayInput(3)
+    var day: Day<Int, String> = Day03()
+    @BeforeEach
+    fun setup(){
+        day = Day03()
+    }
 
-    fun part1_1(){}
+    @Test
+    fun part1_1(){
+        val lst = listOf(
+            "#...#\n" ,
+                ".....\n" ,
+                ".....\n" ,
+                ".....\n" ,
+                "#...#\n")
+        assertEquals(1, day.part1(lst))
+    }
+    @Test
+    fun part1_2(){
+        val lst = listOf(
+            ".#..#\n" ,
+                    ".....\n" ,
+                    ".....\n" ,
+                    ".#..#\n" ,
+                    ".....")
+        assertEquals(1, day.part1(lst))
+    }
+    @Test
+    fun part1_3(){
+        val lst = listOf(
+            ".....\n" ,
+                    ".....\n" ,
+                    ".##..\n" ,
+                    ".##..\n" ,
+                    ".....")
+        assertEquals(1, day.part1(lst))
+    }
+    @Test
+    fun part1_4(){
+        val lst = listOf(
+            "#.###\n" ,
+                    ".##.#\n" ,
+                    "##.##\n" ,
+                    ".#.#.\n" ,
+                    ".##.#")
+        assertEquals(1, day.part1(lst))
+    }
+    @Test
+    fun part1_5(){
+        val lst = listOf(
+            "#..#\n" ,
+                    ".##.\n" ,
+                    ".##.\n" ,
+                    "#..#")
+        assertEquals(2, day.part1(lst))
+    }
+    @Test
+    fun part1_6(){
+        val lst = listOf(
+            "#...#\n" ,
+                    ".....\n" ,
+                    "..#.#\n" ,
+                    ".....\n" ,
+                    "#.#.#")
+        assertEquals(2, day.part1(lst))
+    }
+    @Test
+    fun part1_7(){
+        val lst = listOf(
+            "#...#..\n" ,
+                    ".......\n" ,
+                    "..#...#\n" ,
+                    ".......\n" ,
+                    "#...#..\n" ,
+                    ".......\n" ,
+                    "..#...#")
+        assertEquals(2, day.part1(lst))
+    }
+    @Test
+    fun part1_8(){
+        val lst = listOf(
+            ".##..\n" ,
+                    ".##.#\n" ,
+                    ".....\n" ,
+                    "#.##.\n" ,
+                    "..##.")
+        assertEquals(2, day.part1(lst))
+    }
+    @Test
+    fun part1_9(){
+        val lst = listOf(
+            "#.#.#\n" ,
+                    ".....\n" ,
+                    "#.#.#\n" ,
+                    ".....\n" ,
+                    "#.#.#")
+        assertEquals(5, day.part1(lst))
+    }
+    @Test fun part1_10(){
+        val lst = listOf(
+            "#####\n" ,
+            "#####\n" ,
+            "#####\n" ,
+            "#####\n" ,
+            "#####")
+        assertEquals(30, day.part1(lst))
+    }
+    @Test fun part2_1(){
+        val lst = listOf(
+            "#...#\n" ,
+                    ".....\n" ,
+                    ".....\n" ,
+                    ".....\n" ,
+                    "#...#")
+        assertEquals(1, day.part2(lst))
+    }
+    @Test fun part2_2(){
+        val lst = listOf(
+            ".#...\n" ,
+            "....#\n" ,
+            ".....\n" ,
+            "#....\n" ,
+            "...#.")
+        assertEquals(1, day.part2(lst))
+    }
+    @Test fun part2_3(){
+        val lst = listOf(
+            "..#..\n" ,
+                    ".....\n" ,
+                    "#...#\n" ,
+                    ".....\n" ,
+                    "..#..")
+        assertEquals(1, day.part2(lst))
+    }
+    @Test fun part2_4(){
+        val lst = listOf(
+            "....#..\n" ,
+                    ".......\n" ,
+                    "#......\n" ,
+                    ".......\n" ,
+                    "......#\n" ,
+                    ".......\n" ,
+                    "..#....")
+        assertEquals(1, day.part2(lst))
+    }
+    @Test fun part2_5(){
+        // Deze telt
+        val lst = listOf(
+            "#..#..#\n" ,
+                    ".......\n" ,
+                    ".......\n" ,
+                    "#..#..#\n" ,
+                    ".......\n" ,
+                    ".......\n" ,
+                    "#..#..#")
+        assertEquals(6, day.part2(lst))
+    }
+    @Test fun part2_6(){
+        val lst = listOf(
+            "..#....\n" ,
+                    "....#..\n" ,
+                    ".#....#\n" ,
+                    "...#...\n" ,
+                    "#....#.\n" ,
+                    "..#....\n" ,
+                    "....#..\n")
+        assertEquals(6, day.part2(lst))
+    }
+    @Test fun part2_7(){
+        val lst = listOf(
+            "#.###\n" ,
+                    ".##.#\n" ,
+                    "##.##\n" ,
+                    ".#.#.\n" ,
+                    ".##.#")
+        assertEquals(5, day.part2(lst))
+    }
+    @Test fun part2_8(){
+        val lst = listOf(
+            "#######\n" ,
+                    "#######\n" ,
+                    "#######\n" ,
+                    "#######\n" ,
+                    "#######\n" ,
+                    "#######\n" ,
+                    "#######")
+        assertEquals(196, day.part2(lst))
+    }
+
+    @Test
+    fun part1(){
+        val input = DayInput(3)
+        assertEquals(357, day.part1(input.getLines()))
+    }
+
+    @Test
+    fun part2(){
+        val input = DayInput(3)
+        assertEquals(357, day.part2(input.getLines()))
+    }
+
+
 }
 
 class Day2{

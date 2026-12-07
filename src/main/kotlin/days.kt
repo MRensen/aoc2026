@@ -1,12 +1,137 @@
 import common.Day
+import kotlin.collections.sorted
 
 class Day03: Day<Int, String> {
     override fun part1(input: List<String>): Int {
-        TODO("Not yet implemented")
+        var grid: MutableList<MutableList<Char>> = mutableListOf()
+        input.forEach {
+            var row: MutableList<Char> = mutableListOf()
+            it.trimEnd().toCharArray().forEach {
+                row.add(it)
+            }
+            grid.add(row)
+        }
+
+        var squaresFound = 0
+
+        for (row in grid.indices) {
+            for (column in grid[0].indices) {
+                if (grid[row][column] == '#') {
+                    var spread = 1
+                    while (column + spread < grid[0].size && row + spread < grid.size) {
+                        if (grid[row][column + spread] == '#'
+                            && grid[row + spread][column] == '#'
+                            && grid[row + spread][column + spread] == '#') {
+                            squaresFound++
+                        }
+                        spread ++
+                    }
+                }
+            }
+        }
+        return squaresFound
+    }
+
+    class Square (val linksboven: Pair<Int, Int>,
+                  val rechtsboven: Pair<Int, Int>,
+                  val linksonder: Pair<Int, Int>,
+                  val rechtsonder: Pair<Int, Int>){
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (javaClass != other?.javaClass) return false
+            if (other is Square) {
+                val pairComparator =
+                    compareBy<Pair<Int, Int>> { it.first }
+                        .thenBy { it.second }
+
+                return listOf(
+                    other.linksboven,
+                    other.rechtsboven,
+                    other.linksonder,
+                    other.rechtsonder
+                ).sortedWith(pairComparator) ==
+                listOf(
+                    this.linksboven,
+                    this.rechtsboven,
+                    this.linksonder,
+                    this.rechtsonder
+                ).sortedWith(pairComparator)
+            } else return false
+        }
     }
 
     override fun part2(input: List<String>): Int {
-        TODO("Not yet implemented")
+        var grid: MutableList<MutableList<Char>> = mutableListOf()
+        input.forEach {
+            var row: MutableList<Char> = mutableListOf()
+            it.trimEnd().toCharArray().forEach {
+                row.add(it)
+            }
+            grid.add(row)
+        }
+
+        var squaresFound = 0
+        var squaresFoundArr = mutableListOf<Square>()
+
+        for (row in grid.indices) {
+            for (column in grid[0].indices) {
+                if (grid[row][column] == '#') { // linksboven
+                    var spread = 1
+                    while (spread <= grid.size) {
+                        var found = false
+                        for (offset in 0..spread) {
+                            val rechtsbovenRow = row + offset
+                            val rechtsbovenColumn = column + spread - offset
+
+                            val rechtsonderRow = rechtsbovenRow + (spread - offset)
+                            val rechtsonderColumn = rechtsbovenColumn - offset
+
+                            val linksonderRow = rechtsbovenRow + (spread - 2 * offset)
+                            val linksonderColumn = rechtsbovenColumn - spread
+
+                            if (
+                                rechtsbovenRow !in grid.indices ||
+                                rechtsbovenColumn !in grid[0].indices ||
+                                rechtsonderRow !in grid.indices ||
+                                rechtsonderColumn !in grid[0].indices ||
+                                linksonderRow !in grid.indices ||
+                                linksonderColumn !in grid[0].indices
+                            ) {
+                                continue
+                            }
+
+//                            println("row: $row, column: $column, spread: $spread, offset: $offset")
+//                            println("rechtsonder [$rechtsonderRow][$rechtsonderColumn]")
+//                            println("rechtsboven [$rechtsbovenRow][$rechtsbovenColumn]")
+//                            println("linksonder [$linksonderRow][$linksonderColumn]")
+
+                            val rechtsonder = grid[rechtsonderRow][rechtsonderColumn] == '#'
+                            val rechtsboven = grid[rechtsbovenRow][rechtsbovenColumn] == '#'
+                            val linksonder = grid[linksonderRow][linksonderColumn] == '#'
+
+                            if (rechtsonder && rechtsboven && linksonder) {
+                                val square = Square(Pair(row, column),
+                                    Pair(rechtsbovenRow, rechtsbovenColumn),
+                                    Pair(linksonderRow, linksonderColumn),
+                                    Pair(rechtsonderRow, rechtsonderColumn)
+                                )
+                                if (square !in squaresFoundArr) {
+                                    squaresFoundArr.add(square)
+                                    squaresFound++
+                                    found = true
+//                                    println("FOUND!!!!!!!!!!!!!!11")
+                                }
+//                                else println("Duplicate Square !!!!!")
+                            }
+                        }
+//                        if (found) {break}
+                        spread ++
+                    }
+                }
+            }
+        }
+        return squaresFound
     }
 
 }
