@@ -1,11 +1,60 @@
 import common.Day
 import kotlin.collections.sorted
 
+fun List<String>.allEqual(): Boolean{
+    val base = this[0].toCharArray()
+
+    for(part in drop(1)){
+        val check = part.toCharArray()
+        for (i in check.indices) {
+            val baseChar = base[i]
+            val checkChar = check[i]
+            when {
+                baseChar == '?' && checkChar != '?' -> base[i] = checkChar
+                baseChar != '?' && checkChar != '?' && baseChar != checkChar -> return false
+            }
+        }
+    }
+    return true
+}
+
+class Day04: Day<Int, String> {
+    override fun part1(input: List<String>): Int {
+        var minimumTotalSteps = 0
+        input.forEach {
+            for(length in 1 .. it.length) {
+                val chunked = it.chunked(length)
+                if (chunked.allEqual()) {
+                    println("all equal for $length : $chunked : [$it]")
+                    minimumTotalSteps += length
+                    break
+                }
+            }
+        }
+        return minimumTotalSteps
+    }
+
+    override fun part2(input: List<String>): Int {
+        var minimumTotalSteps = 0
+        val it = input.reduce { acc, string -> "$acc$string"  }
+//        input.forEach {
+            for(length in 1 .. it.length) {
+                val chunked = it.chunked(length)
+                if (chunked.allEqual()) {
+//                    println("all equal for $length : $chunked : [$it]")
+                    minimumTotalSteps += length
+                    break
+                }
+            }
+//        }
+        return minimumTotalSteps    }
+
+}
 class Day03: Day<Int, String> {
     override fun part1(input: List<String>): Int {
         var grid: MutableList<MutableList<Char>> = mutableListOf()
         input.forEach {
-            var row: MutableList<Char> = mutableListOf()
+            val row: MutableList<Char> = mutableListOf()
             it.trimEnd().toCharArray().forEach {
                 row.add(it)
             }
@@ -64,7 +113,7 @@ class Day03: Day<Int, String> {
     override fun part2(input: List<String>): Int {
         var grid: MutableList<MutableList<Char>> = mutableListOf()
         input.forEach {
-            var row: MutableList<Char> = mutableListOf()
+            val row: MutableList<Char> = mutableListOf()
             it.trimEnd().toCharArray().forEach {
                 row.add(it)
             }

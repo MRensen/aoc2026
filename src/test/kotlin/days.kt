@@ -5,6 +5,44 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.time.measureTimedValue
 
+class Day4{
+    var day: Day<Int, String> = Day04()
+    val input = DayInput(4)
+    @BeforeEach
+    fun setup(){
+        day = Day04()
+    }
+
+    //7367 is too low
+    @Test
+    fun part1() {
+        var result = 0
+//        for (i in 1..5){
+            val (tmp, duration) = measureTimedValue {
+                day.part1(input.getLines())
+            }
+            result = tmp
+            println("Part 1: $duration")
+//        }
+        assertEquals(8126, result)
+    }
+
+    @Test
+    fun part2() {
+        var result = 0
+//        for (i in 1..5) {
+            val (tmp, duration) = measureTimedValue {
+                day.part2(input.getLines())
+            }
+            result = tmp
+            println("Part 2: $duration")
+//        }
+        assertEquals(1746, result)
+    }
+
+
+}
+
 class Day3{
     var day: Day<Int, String> = Day03()
     @BeforeEach
@@ -197,13 +235,29 @@ class Day3{
     @Test
     fun part1(){
         val input = DayInput(3)
-        assertEquals(357, day.part1(input.getLines()))
+        var result = 0
+        for (i in 1..5){
+            val (tmp, duration) = measureTimedValue {
+                day.part1(input.getLines())
+            }
+            result = tmp
+            println("Part 1: $duration")
+        }
+        assertEquals(357, result)
     }
 
     @Test
     fun part2(){
         val input = DayInput(3)
-        assertEquals(357, day.part2(input.getLines()))
+        var result = 0
+        for (i in 1..5){
+            val (tmp, duration) = measureTimedValue {
+                day.part2(input.getLines())
+            }
+            result = tmp
+            println("Part 2: $duration")
+        }
+        assertEquals(1588, result)
     }
 
 
