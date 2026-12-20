@@ -5,6 +5,37 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.time.measureTimedValue
 
+class Day5 {
+    var day: Day<Int, String> = Day05()
+    val input = DayInput(5)
+
+    @Test
+    fun part1() {
+        var result = 0
+//        for (i in 1..5){
+        val (tmp, duration) = measureTimedValue {
+            day.part1(input.getLines())
+        }
+        result = tmp
+        println("Part 1: $duration")
+//        }
+        assertEquals(26802, result)
+    }
+
+    @Test
+    fun part2() {
+        var result = 0
+//        for (i in 1..5) {
+        val (tmp, duration) = measureTimedValue {
+            day.part2(input.getLines())
+        }
+        result = tmp
+        println("Part 2: $duration")
+//        }
+        assertEquals(37382526, result)
+    }
+}
+
 class Day4{
     var day: Day<Int, String> = Day04()
     val input = DayInput(4)

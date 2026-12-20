@@ -1,24 +1,184 @@
 import common.Day
-import kotlin.collections.sorted
 
-fun List<String>.allEqual(): Boolean{
-    val base = this[0].toCharArray()
+fun main(){
+    val list = mutableListOf<Int>(1,2,3)
+    val newlist = list.toList()
+    list.add(4)
+    println(newlist)
+}
 
-    for(part in drop(1)){
-        val check = part.toCharArray()
-        for (i in check.indices) {
-            val baseChar = base[i]
-            val checkChar = check[i]
-            when {
-                baseChar == '?' && checkChar != '?' -> base[i] = checkChar
-                baseChar != '?' && checkChar != '?' && baseChar != checkChar -> return false
-            }
+class Day05: Day<Int, String>{
+//    TODO: zorg dat parsekey niet verder gaat als het geen wijziging heeft voortgebracht.
+    fun parseKey(acc: Int, key: String): Int{
+        when{
+            key == "oct" -> {return acc.toString(8).toInt()}
+            key.length == 1 -> {return if (acc != 0) "${acc}${key}".toInt()  else key.toInt()}
+            key.startsWith("*")-> {return acc * key[1].toString().toInt()}
+            key.startsWith("/")-> {return acc.floorDiv(key[1].toString().toInt())}
+            key == "bksp" -> {return if (acc >= 10) acc.toString().substring(0, acc.toString().length-1).toInt()  else 0}
+            key.contains("->") -> { return acc.toString().replace(key.first(), key.last()).toInt() }
+            else -> throw Exception("Invalid key")
         }
     }
-    return true
+
+    override fun part1(input: List<String>): Int {
+        val totals = mutableSetOf<Int>(0) // init with "zero buttons pressed", which results in 0
+        val keys = input[0].split(" ").map { it.substring(1, it.length-1) }
+
+        for (key1 in keys){
+            for (key2 in keys){
+                for (key3 in keys){
+                    totals.add(parseKey(parseKey(parseKey(0, key1), key2),key3))
+                }
+                totals.add(parseKey(parseKey(0, key1), key1))
+            }
+            totals.add(parseKey(0, key1))
+        }
+        return totals.fold(0) { acc, total -> acc + total }
+    }
+
+    fun parseKey2(acc: Int, key: String, prevKey: String): Pair<Int, Boolean>{
+        var succes = true
+        val result: Int = when{
+            key == "oct" -> { acc.toString(8).toInt()}
+            key.length == 1 -> { if (acc != 0) "${acc}${key}".toInt() else key.toInt()}
+            key.startsWith("*")-> { acc * key[1].toString().toInt()}
+            key.startsWith("/")-> { acc.floorDiv(key[1].toString().toInt())}
+            key == "bksp" -> { if (acc >= 10) {
+                if (prevKey.length == 1){
+                    succes = false
+                    acc
+                } else {
+                    acc.toString().substring(0, acc.toString().length - 1).toInt()
+                }
+            }  else {
+                0
+            }}
+            key.contains("->") -> {
+                val newAcc = "$acc".toInt()
+                acc.toString().replace(key.first(), key.last()).toInt()
+                if (acc == newAcc){
+                    succes = false
+                    acc
+                } else {
+                    acc
+                }
+            }
+            else -> throw Exception("Invalid key")
+        }
+        return Pair(result, succes)
+    }
+
+    fun rotateLastIndex(lst: ArrayDeque<Int>, keys: List<String>): ArrayDeque<Int> {
+        if (lst.isEmpty()) return lst
+        val lastIndex = lst[lst.size-1]
+        if (lastIndex == keys.size -1){
+            lst.removeLast()
+            return rotateLastIndex(lst, keys)
+        } else {
+            lst[lst.size-1] = lastIndex + 1
+        }
+        return lst
+    }
+
+    fun printlst(lst: ArrayDeque<Int>, keys: List<String>) {
+        print("[")
+        for(item in lst){
+            print("${keys[item]} ")
+        }
+        print("]")
+    }
+
+    override fun part2(input: List<String>): Int {
+        val totals = mutableSetOf<Int>(0) // init with "zero buttons pressed", which results in 0
+        val keys = input[0].split(" ").map { it.substring(1, it.length-1) }
+//        var lst = ArrayDeque<Int>()
+//        lst.add(0)
+
+//        Maak alle permutaties die een viercijferige uitkomst opleveren, ongeacht hoeveel keys de permutatie heeft.
+
+        while(true){
+            val new_totals = totals.toList()
+            for (total in new_totals){
+                for (key in keys){
+                    val result = parseKey(total, key)
+                    if (result.toString().length <= 4) {
+                        totals.add(result)
+                    }
+                }
+
+            }
+            if (totals.size == new_totals.size){
+                break
+            }
+
+        }
+//        while (true){
+//            printlst(lst, keys)
+//            var acc = 0
+//            var toContinue = false
+//            for (index in lst.indices){
+//                val button = keys[lst[index]]
+//                val resultpair = parseKey2(acc, button, if (index == 0) "none" else keys[lst[index -1]])
+//                if (acc == resultpair.first || !resultpair.second){
+//                    lst = rotateLastIndex(lst, keys)
+//                    if (lst.isEmpty()) return totals.fold(0) { acc, total -> acc + total }
+//                    toContinue = true
+//                    break
+//                } else acc = resultpair.first
+//            }
+//            println(": $acc")
+//            if(toContinue) continue
+//            if (acc.toString().length <= 4) {
+//                totals.add(acc)
+////                if (lst.size < 9) {
+//                    lst.add(0)
+////                    continue
+////                }
+//            }
+//
+//            lst = rotateLastIndex(lst, keys)
+//            if (lst.isEmpty()) return totals.fold(0) { acc, total -> acc + total }
+//
+//
+////
+////            if ( key == keys.size - 1 ) {
+////                key = 0
+////                println(totals)
+////            } else {
+//////                list.removeLastOrNull()
+////                key++
+////            }
+////            if (noAdditions){
+////                return totals.fold(0) { acc, total -> acc + total }
+////            }
+//        }
+
+
+        return totals.fold(0) { acc, total -> acc + total }
+    }
+
 }
 
 class Day04: Day<Int, String> {
+
+    fun List<String>.allEqual(): Boolean{
+        val base = this[0].toCharArray()
+
+        for(part in drop(1)){
+            val check = part.toCharArray()
+            for (i in check.indices) {
+                val baseChar = base[i]
+                val checkChar = check[i]
+                when {
+                    baseChar == '?' && checkChar != '?' -> base[i] = checkChar
+                    baseChar != '?' && checkChar != '?' && baseChar != checkChar -> return false
+                }
+            }
+        }
+        return true
+    }
+
     override fun part1(input: List<String>): Int {
         var minimumTotalSteps = 0
         input.forEach {
@@ -50,6 +210,7 @@ class Day04: Day<Int, String> {
         return minimumTotalSteps    }
 
 }
+
 class Day03: Day<Int, String> {
     override fun part1(input: List<String>): Int {
         var grid: MutableList<MutableList<Char>> = mutableListOf()
