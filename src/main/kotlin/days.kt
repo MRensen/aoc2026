@@ -1,5 +1,71 @@
 import common.Day
 
+class Day06: Day<String, String>{
+
+    class Node(val node:Int, val edges :MutableSet<Node> = mutableSetOf()){
+        init{
+            edges?.size?.let { require(it <= 4){"cannot have more than 4 edges"} }
+        }
+        override fun toString(): String {
+            return """{node: $node, edges: $edges }""".trimIndent()
+        }
+    }
+    override fun part1(input: List<String>): String {
+        val map: MutableMap<Int, Node> = mutableMapOf()
+        for(line in input) {
+            val combination = line.split("-")
+
+            val nodesSet = combination[1].split(",").toMutableSet().map { it.toInt() }.map { it ->
+                if (!map.containsKey(it)) {
+                    val n = Node(it)
+                    map[it] = n
+                    n
+                } else {
+                    map[it]!! //It really is not null. because there wouldn't be a key if it was null.
+                }
+            }.toMutableSet()
+            val nodeKey = combination[0].trim().toInt()
+
+            if(!map.containsKey(nodeKey)) {
+                val node = Node(
+                    nodeKey,
+                    nodesSet
+                )
+                map[nodeKey] = node
+            } else {
+                map[nodeKey]!!.edges?.addAll(nodesSet)
+            }
+            for (item in nodesSet) {
+                item.edges?.add(map[nodeKey]!!)
+            }
+
+
+//            for (key in nodesSet.toList()) {
+//                if (key.toInt() in map) {
+////                    nodesSet.addAll(map[node]?.toList().orEmpty())
+//                    map[key.toInt()]?.add(key.toInt())
+//                }
+//            }
+//            map[nodeKey] = nodesSet
+//            println(map)
+//            println(map.maxBy { it.value.size }.key)
+
+//        val sortedMap = map.entries
+//            .sortedByDescending { it.value.size }
+//            .associate { it.key to it.value }
+            print("")
+        }
+        println()
+        return ""
+
+    }
+
+    override fun part2(input: List<String>): String {
+        TODO("Not yet implemented")
+    }
+
+}
+
 class Day05: Day<Int, String>{
     fun parseKey(acc: Int, key: String): Int{
         when{
